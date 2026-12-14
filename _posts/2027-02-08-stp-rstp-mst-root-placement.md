@@ -11,6 +11,10 @@ Spanning tree stops Layer 2 loops. If two switches are connected by more than on
 
 It does that by electing one switch as the **root bridge**. Every other switch works out its best path back to the root and blocks anything redundant. The switch with the lowest bridge ID wins, and the bridge ID is a priority value plus the switch's MAC address. Every Cisco switch ships with the same default priority (32768), so if you never touch it, the switch with the lowest MAC address becomes root. That's often the oldest switch on the network, wherever it happens to sit.
 
+<video src="/assets/images/stp-failover.mp4" autoplay loop muted playsinline style="width:100%; max-width:800px;"></video>
+
+_When the active uplink fails, the blocked port moves to forwarding and Host A's traffic takes the backup path._
+
 There are three versions you'll run into:
 
 - **STP (802.1D)**: the original. It works, but a port takes 30 to 50 seconds to start forwarding.
