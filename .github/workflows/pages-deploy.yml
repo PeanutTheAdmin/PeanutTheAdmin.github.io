@@ -14,7 +14,6 @@ on:
   schedule:
     - cron: "17 12 * * *" # 6:17 AM CST
     - cron: "47 13 * * *" # 7:47 AM CST backup
-    - cron: "40 19 * * *" # TEMP test, 1:40 PM CST, remove after test
 
 permissions:
   contents: read
