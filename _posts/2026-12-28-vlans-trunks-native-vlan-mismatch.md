@@ -78,6 +78,10 @@ The real output has two more sections below this (VLANs allowed and active, and 
 
 A mismatch happens when the two ends of a trunk disagree on the native VLAN. Say SW1 uses native VLAN 10 and SW2 uses VLAN 1. SW1 sends VLAN 10 traffic untagged, and SW2 puts it in VLAN 1. You've just glued two VLANs together. Clients grab addresses from the wrong DHCP scope, things half work, and traffic ends up where it shouldn't.
 
+<video src="/assets/images/vlan-trunk.mp4" autoplay loop muted playsinline style="width:100%; max-width:800px;"></video>
+
+_A tagged frame crossing a trunk, then what happens when the two ends disagree on the native VLAN._
+
 On Cisco-to-Cisco links running PVST+ or Rapid PVST+, spanning tree usually catches it first. PVST+ tags its BPDUs with the VLAN they came from, so the switch notices the mismatch, puts the port in a "PVID inconsistent" state, and blocks both VLANs on that link. They stop working across it instead of merging. With CDP running you'll also get a log message:
 
 ```text
