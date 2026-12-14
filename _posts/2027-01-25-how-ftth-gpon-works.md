@@ -25,6 +25,9 @@ A lot of FTTH networks run GPON (Gigabit-capable Passive Optical Network). It ha
 
 One fiber from the OLT reaches the splitter, and the splitter feeds a few dozen homes. Everyone behind that splitter shares the same connection back to the OLT. For GPON that's about 2.5 Gbps down and 1.25 Gbps up, shared across all of those homes.
 
+![GPON diagram: the OLT in the provider's central office connects over one feeder fiber to a 1:32 splitter, which feeds an ONT at each of 32 homes](/assets/images/gpon-overview.png)
+_One OLT port and one feeder fiber shared by up to 32 homes through a passive splitter._
+
 Traffic going out to the homes and traffic coming back use different colors (wavelengths) of light on the same strand, so they don't collide:
 
 - **Downstream:** the OLT sends one signal, and the splitter copies it to every home. Each ONT keeps only the traffic meant for it, and GPON supports encrypting that downstream traffic so neighbors can't read each other's data.
