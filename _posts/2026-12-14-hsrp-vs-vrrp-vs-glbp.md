@@ -15,6 +15,10 @@ HSRP, VRRP, and GLBP all fix this the same basic way. They're called first-hop r
 
 You put two routers on the same subnet and give them a shared virtual IP address. Hosts use that virtual IP as their default gateway. The routers talk to each other, decide which one answers for the virtual IP, and if that router fails, the other one takes over the same IP (and the same virtual MAC). The hosts never notice the switch.
 
+<video src="/assets/images/hsrp-failover.mp4" autoplay loop muted playsinline style="width:100%; max-width:800px;"></video>
+
+_HSRP failover: R1 goes down, and R2 takes over the virtual gateway._
+
 The three protocols differ in a few ways:
 
 - **HSRP** (Cisco only): one router is Active and forwards traffic, the other is Standby and waits.
